@@ -142,3 +142,12 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Python / local runtime artifacts
+__pycache__/
+*.pyc
+engine/server_nlavs.log
+
+# Ignore large model weights, keep extracted 11-axis NLAVS basis vectors (~5.5 MB total)
+*.gguf
+!engine/vectors/*.gguf

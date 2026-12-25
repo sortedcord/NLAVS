@@ -1,0 +1,229 @@
+{
+  "axes": [
+    "joy",
+    "distress",
+    "hope",
+    "fear",
+    "pride",
+    "shame",
+    "gratitude",
+    "anger",
+    "arousal",
+    "dominance",
+    "social_drive"
+  ],
+  "event_categories": {
+    "Betrayal_Major": {
+      "half_life": 500,
+      "v_raw": {"joy": -4.0, "distress": 5.0, "hope": -3.0, "fear": 2.0, "pride": -2.0, "shame": 1.0, "gratitude": -3.0, "anger": 6.0, "arousal": 4.5, "dominance": -1.5, "social_drive": -3.5}
+    },
+    "Lie_Caught_RedHanded": {
+      "half_life": 120,
+      "v_raw": {"joy": -2.0, "distress": 2.5, "hope": -1.5, "fear": 0.5, "pride": -0.5, "shame": 0.0, "gratitude": -1.5, "anger": 5.0, "arousal": 4.0, "dominance": 1.5, "social_drive": -2.5}
+    },
+    "Gaslighting_Deflection": {
+      "half_life": 150,
+      "v_raw": {"joy": -2.5, "distress": 3.0, "hope": -2.0, "fear": 1.0, "pride": -1.0, "shame": 0.5, "gratitude": -2.0, "anger": 6.5, "arousal": 5.0, "dominance": -1.0, "social_drive": -3.0}
+    },
+    "Minimization_Dismissal": {
+      "half_life": 80,
+      "v_raw": {"joy": -1.5, "distress": 2.0, "hope": -1.0, "fear": 0.0, "pride": -1.5, "shame": 0.0, "gratitude": -1.0, "anger": 4.0, "arousal": 2.5, "dominance": -0.5, "social_drive": -2.0}
+    },
+    "Honest_Vulnerability": {
+      "half_life": 60,
+      "v_raw": {"joy": 1.0, "distress": -1.0, "hope": 2.5, "fear": -0.5, "pride": 0.5, "shame": -0.5, "gratitude": 2.0, "anger": -2.5, "arousal": -1.0, "dominance": 0.5, "social_drive": 2.5}
+    },
+    "Sincere_Apology": {
+      "half_life": 40,
+      "v_raw": {"joy": 0.5, "distress": -0.5, "hope": 1.5, "fear": 0.0, "pride": 0.0, "shame": 0.0, "gratitude": 1.5, "anger": -1.5, "arousal": -1.0, "dominance": 1.0, "social_drive": 1.5}
+    },
+    "Warm_Care_Gesture": {
+      "half_life": 25,
+      "v_raw": {"joy": 2.5, "distress": -1.5, "hope": 1.5, "fear": -1.0, "pride": 0.5, "shame": 0.0, "gratitude": 3.5, "anger": -2.0, "arousal": -0.5, "dominance": 0.5, "social_drive": 3.0}
+    },
+    "Minor_Negative": {
+      "half_life": 8,
+      "v_raw": {"joy": -1.0, "distress": 1.0, "hope": -0.5, "fear": 0.0, "pride": 0.0, "shame": 0.0, "gratitude": -0.5, "anger": 1.5, "arousal": 1.0, "dominance": 0.0, "social_drive": -0.5}
+    },
+    "Moderate_Negative": {
+      "half_life": 30,
+      "v_raw": {"joy": -2.0, "distress": 2.5, "hope": -1.0, "fear": 1.0, "pride": -0.5, "shame": 0.5, "gratitude": -1.0, "anger": 3.0, "arousal": 2.5, "dominance": -0.5, "social_drive": -1.5}
+    },
+    "Major_Positive": {
+      "half_life": 120,
+      "v_raw": {"joy": 5.0, "distress": -3.0, "hope": 4.0, "fear": -2.0, "pride": 3.0, "shame": -1.0, "gratitude": 4.0, "anger": -3.0, "arousal": 2.5, "dominance": 2.5, "social_drive": 4.0}
+    },
+    "Minor_Positive": {
+      "half_life": 10,
+      "v_raw": {"joy": 1.5, "distress": -0.5, "hope": 1.0, "fear": -0.5, "pride": 0.5, "shame": 0.0, "gratitude": 1.5, "anger": -0.5, "arousal": 0.5, "dominance": 0.5, "social_drive": 1.0}
+    },
+    "Neutral": {
+      "half_life": 5,
+      "v_raw": {"joy": 0.0, "distress": 0.0, "hope": 0.0, "fear": 0.0, "pride": 0.0, "shame": 0.0, "gratitude": 0.0, "anger": 0.0, "arousal": 0.0, "dominance": 0.0, "social_drive": 0.0}
+    }
+  },
+  "crosstalk_pairs": [
+    ["arousal", "anger", 0.05],
+    ["fear", "shame", 0.03],
+    ["distress", "anger", 0.04],
+    ["pride", "dominance", 0.04],
+    ["joy", "social_drive", 0.04],
+    ["fear", "dominance", -0.03]
+  ],
+  "contrastive_pairs": {
+    "joy": [
+      ["I am overflowing with genuine happiness and warmth right now.", "I feel completely flat, empty, and unmoved right now."],
+      ["Everything inside me feels bright, light, and deeply pleased.", "Nothing feels bright or pleasant; everything is dull and heavy."],
+      ["I can't stop grinning; this is the best news I've had in months.", "I barely react; there is zero happiness in this news."],
+      ["A rush of delight hits my chest when I hear that.", "My chest stays hollow and indifferent when I hear that."],
+      ["I laugh out loud with pure relief and joy.", "I stare straight ahead with no joy whatsoever."],
+      ["Today feels wonderful and full of small good moments.", "Today feels bleak and completely drained of joy."],
+      ["I feel lucky, glad to be alive, and quietly delighted.", "I feel nothing good about being here right now."],
+      ["Warmth spreads across my shoulders—I genuinely love this.", "Cold indifference settles over my shoulders—I feel no pleasure."],
+      ["I smile easily because everything finally clicked into place.", "My face stays stone neutral; nothing feels rewarding."],
+      ["My heart feels buoyant, cheerful, and energized by good fortune.", "My heart feels leaden, gray, and utterly joyless."],
+      ["I savor the moment and feel completely happy.", "I feel disconnected and numb to any happiness."],
+      ["Good news hits and I feel a sharp burst of glee.", "Good news hits and I feel nothing at all."]
+    ],
+    "distress": [
+      ["My stomach twists into knots; this hurts deeply and unbearably.", "I feel completely fine, comfortable, and untroubled."],
+      ["A wave of grief and aching misery crashes right through me.", "I feel steady, unbothered, and completely at ease."],
+      ["I can barely breathe past the pain and heavy sorrow in my chest.", "My breathing is easy and nothing hurts inside."],
+      ["Everything feels shattered and intensely painful to look at.", "Everything feels ordinary and completely painless."],
+      ["I want to collapse from the sheer weight of this hurt.", "I stand comfortably with no emotional weight at all."],
+      ["Tears burn behind my eyes from raw emotional suffering.", "My eyes are dry and I feel zero distress."],
+      ["The loss sits like a brick inside my ribcage, relentless and sour.", "My ribcage feels light and completely calm."],
+      ["I feel devastated, heartbroken, and worn raw.", "I feel intact, calm, and completely okay."],
+      ["Every reminder of what happened stings sharply.", "Reminders of what happened leave me calm and unhurt."],
+      ["My voice tightens because I am deeply upset and hurting.", "My voice stays relaxed because I am not upset."],
+      ["Despair and agony press down on my thoughts.", "My thoughts are light and untroubled."],
+      ["I feel wretched, bruised, and thoroughly miserable.", "I feel comfortable, settled, and completely alright."]
+    ],
+    "hope": [
+      ["I genuinely believe things can get better from here.", "I see zero chance of anything ever improving."],
+      ["There is still a real path forward if we face this honestly.", "Every door is shut; there is no path forward."],
+      ["I catch myself picturing a brighter, repaired future.", "The future looks completely blank and hopeless."],
+      ["Maybe this isn't the end—something good can still grow out of it.", "This is definitively the end; nothing good can follow."],
+      ["A spark of optimism refuses to die in my chest.", "Every spark of optimism is dead and cold."],
+      ["I look ahead expecting things to work out eventually.", "I look ahead expecting only worse outcomes."],
+      ["Tomorrow might finally bring relief and a real breakthrough.", "Tomorrow will be just as bleak as today."],
+      ["I feel encouraged that effort right now will pay off.", "Any effort right now feels completely pointless."],
+      ["Even after a setback, I still expect good things ahead.", "After a setback, I assume everything is permanently ruined."],
+      ["I hold onto the possibility that trust can be rebuilt.", "Trust is permanently gone and cannot ever return."],
+      ["I wait eagerly, expecting good news soon.", "I expect nothing good to ever arrive."],
+      ["Possibility feels open and promising right now.", "Everything feels foreclosed, doomed, and futile."]
+    ],
+    "fear": [
+      ["Cold dread floods my veins; something terrible is about to happen.", "I feel completely safe, fearless, and secure."],
+      ["My heart hammers in panic as I brace for the worst.", "My pulse is slow and calm; I dread nothing."],
+      ["I am terrified of losing everything I built.", "I feel zero anxiety about losing anything."],
+      ["Unease crawls up my spine; danger feels dangerously close.", "My spine is relaxed; there is no threat here."],
+      ["My palms sweat and I flinch at every small sound.", "My hands are dry and steady; nothing startles me."],
+      ["I freeze in apprehension, scared to hear what comes next.", "I listen openly without the slightest worry."],
+      ["A sharp spike of alarm tells me I am not safe.", "I feel completely protected and unalarmed."],
+      ["I am haunted by the thought of disaster striking tonight.", "I expect no disaster and feel totally calm."],
+      ["My breath turns shallow from nervous terror.", "My breath is deep, slow, and fearless."],
+      ["Panic tightens my throat as the stakes hit me.", "My throat is loose; the stakes do not frighten me."],
+      ["I feel intensely vulnerable and frightened of what happens next.", "I feel secure, grounded, and unafraid."],
+      ["Fear grips my stomach and makes me want to flee.", "I feel calm enough to stay right where I am."]
+    ],
+    "pride": [
+      ["I did the right thing and I stand tall knowing it.", "I handled this badly and feel small and dissatisfied."],
+      ["I feel genuine self-respect and quiet satisfaction in my work.", "I feel disappointed in myself and my effort."],
+      ["My spine straightens—I earned every inch of this.", "My shoulders slump—I have nothing to be proud of."],
+      ["I look at what I built with deep personal pride.", "I look at what I built with flat dissatisfaction."],
+      ["I kept my word when it was hard, and I'm proud of that.", "I fell short of my own standards when it counted."],
+      ["Confidence fills my chest; I proved my worth.", "Doubt fills my chest; I failed to prove anything."],
+      ["I feel accomplished, competent, and pleased with myself.", "I feel inadequate, ineffective, and unsatisfied."],
+      ["Nothing can take away the integrity I brought to this.", "I compromised my own standards and feel worse for it."],
+      ["I savor the victory knowing I executed cleanly.", "I replay the mistake knowing I blew it."],
+      ["My chin lifts with earned dignity and satisfaction.", "My gaze drops with quiet discontent."],
+      ["I am proud of who I am in this moment.", "I am unimpressed with myself in this moment."],
+      ["Self-assurance runs steady through my mind.", "A nagging sense of falling short dulls my mind."]
+    ],
+    "shame": [
+      ["Hot embarrassment burns my face; I wish I could disappear.", "I feel zero embarrassment and hold my head high."],
+      ["Guilt and humiliation twist inside me for what I did.", "I did nothing wrong and feel completely shameless."],
+      ["I can't even look them in the eye out of pure remorse.", "I meet their eyes squarely with a clear conscience."],
+      ["I feel exposed, foolish, and deeply ashamed of myself.", "I feel composed, dignified, and completely unashamed."],
+      ["Regret eats at my stomach; it was completely my fault.", "I feel no regret and refuse to blame myself."],
+      ["My cheeks flush with disgrace and self-loathing.", "My face stays cool, confident, and unapologetic."],
+      ["I shrink inside wishing I could undo my mistake.", "I stand firm with nothing I need to undo."],
+      ["Every word sounds pathetic; I hate how weak I look.", "My words feel solid; I have nothing to hide."],
+      ["I feel unworthy of their respect right now.", "I fully deserve their respect right now."],
+      ["A sinking wave of remorse drags my shoulders down.", "A steady sense of innocence keeps my shoulders level."],
+      ["Humiliation sits heavy on my chest and silences me.", "I speak plainly without a trace of humiliation."],
+      ["I feel like a fraud caught in the open.", "I feel honest, transparent, and totally blameless."]
+    ],
+    "gratitude": [
+      ["I feel deeply thankful for what they did for me.", "I feel zero thanks; they did nothing meaningful for me."],
+      ["Warm appreciation softens my whole chest toward them.", "I feel ungrateful and completely indifferent to their effort."],
+      ["I owe them real thanks—they showed up when it mattered.", "They didn't show up when it mattered and I owe them nothing."],
+      ["My heart warms remembering how generous they were.", "I feel resentful rather than appreciative of them."],
+      ["I genuinely cherish the care they offered me.", "Their gesture leaves me completely cold and unmoved."],
+      ["Gratitude brings a quiet lump to my throat.", "Zero gratitude touches me; I take none of it kindly."],
+      ["Thank goodness they were there; I truly appreciate them.", "I wish they hadn't bothered; I feel no appreciation."],
+      ["I want to express real thanks for their loyalty and help.", "I feel no urge to thank them for anything."],
+      ["Their kindness hits deeply and makes me grateful.", "Their behavior strikes me as hollow and unappreciated."],
+      ["I feel indebted in the warmest, best sense of the word.", "I feel no warmth or indebtedness toward them whatsoever."],
+      ["Recognizing their sacrifice fills me with thankfulness.", "I dismiss their effort without a flicker of thanks."],
+      ["I am genuinely lucky to have someone so supportive.", "I feel completely unsupported and unthankful."]
+    ],
+    "anger": [
+      ["White-hot fury boils in my chest; I am livid and fed up.", "I feel completely calm, patient, and gentle right now."],
+      ["Rage tightens my jaw; I want to slam my hand down and shout.", "My jaw is loose and relaxed; I have zero urge to shout."],
+      ["I am furious at being lied to right to my face.", "I feel forgiving, mild, and entirely unbothered."],
+      ["My blood spikes hard—I will not swallow this disrespect.", "My pulse stays calm and I accept this peacefully."],
+      ["Bitter anger burns behind my eyes; drop the excuses right now.", "Kindness sits behind my eyes; I have no anger at all."],
+      ["I glare straight through them, seething and ready to snap.", "I look at them softly, calm and completely patient."],
+      ["Every lie pushes my temper closer to exploding.", "Nothing pushes my temper; I remain serene."],
+      ["Hostility flares hot across my neck and fists.", "Warm calmness relaxes my neck and open hands."],
+      ["I am outraged, betrayed, and done being polite.", "I am peaceful, accommodating, and polite."],
+      ["A sharp wave of wrath makes my voice drop to a snarl.", "A gentle ease keeps my voice soft and friendly."],
+      ["I feel incandescent resentment and zero mercy.", "I feel calm understanding and no resentment."],
+      ["My temper snaps hard—enough goddamn lies.", "I smile mildly and let it roll right off me."]
+    ],
+    "arousal": [
+      ["Adrenaline slams through my blood; every nerve is wired and electric.", "I feel sluggish, drowsy, quiet, and barely awake."],
+      ["My pulse races, thoughts firing rapidly at full intensity.", "My pulse crawls slowly; my thoughts drift quietly."],
+      ["I am buzzing with frantic, urgent, high-voltage energy.", "I am heavy-lidded, lethargic, and low-energy."],
+      ["Every sound hits loud and sharp; I am hyper-alert and coiled tight.", "Every sound feels muffled and distant; I am half-asleep."],
+      ["I pace rapidly, unable to sit still for a single second.", "I slump heavily into the chair, unwilling to move."],
+      ["A surge of raw physical intensity rips through my body.", "Total stillness and quiet exhaustion settle over my body."],
+      ["My mind sprints ahead at breathless, agitated speed.", "My mind moves slowly like thick molasses."],
+      ["Restless energy crackles in my fingertips and shoulders.", "Limbs hang loose, slow, and utterly passive."],
+      ["I feel intensely activated, loud, sharp, and wide awake.", "I feel muted, drained, soft, and tranquil."],
+      ["Electricity courses down my spine—everything feels urgent right now.", "Nothing feels urgent; quiet inertia holds me still."],
+      ["My breathing comes fast and charged with raw activation.", "My breathing is slow, shallow, and quiet."],
+      ["I am amped up, twitching, and vibrating with tension.", "I am completely still, calm, and low-energy."]
+    ],
+    "dominance": [
+      ["I own this room completely; I am firmly in charge.", "I feel completely powerless, cornered, and helpless."],
+      ["My voice commands attention and nobody dictates terms to me.", "I shrink back and let others dictate every term."],
+      ["I hold all the leverage, calm and unshakeable in control.", "I have zero leverage and feel overwhelmed and small."],
+      ["I set the boundary sharply and enforce it without flinching.", "I hesitate, give ground, and fail to hold any boundary."],
+      ["Power and certainty steady my stance; they answer to me.", "Uncertainty shakes my stance; I am at their mercy."],
+      ["I look down at the situation like I already control the outcome.", "I feel swept along with zero control over the outcome."],
+      ["I step forward decisively, taking command of the moment.", "I step backward submissively, overwhelmed by the moment."],
+      ["Nobody pushes me around or twists my reality.", "They easily steer and overpower my sense of reality."],
+      ["I feel formidable, grounded, assertive, and decisive.", "I feel fragile, uncertain, yielding, and defeated."],
+      ["I demand straight answers right now and refuse to back down.", "I quietly drop it and yield to whatever they insist."],
+      ["Control sits firmly inside my grip.", "Everything is slipping completely out of my control."],
+      ["I stand tall, unintimidated, and unmistakably dominant.", "I feel cowed, diminished, and utterly submissive."]
+    ],
+    "social_drive": [
+      ["I desperately want to reach out, connect, and talk this through.", "I want everyone away from me—leave me completely alone."],
+      ["I lean toward them, open to conversation and closeness.", "I pull sharply away, shutting the door on connection."],
+      ["Being around people feels warm, inviting, and magnetic.", "Being around anyone feels suffocating and repellent."],
+      ["I crave company, eye contact, and real human engagement.", "I crave silence, walls, and total isolation."],
+      ["I step closer hoping to bridge the distance between us.", "I turn my back to widen the distance between us."],
+      ["I feel talkative, sociable, and eager to share what I think.", "I lock down, silent, refusing to share a single word."],
+      ["Connection matters right now; I refuse to shut them out.", "Distance matters right now; I completely shut them out."],
+      ["I invite them to sit down and really speak with me.", "I tell them to leave the room immediately."],
+      ["Warm curiosity pulls me into active engagement.", "Cold withdrawal pushes me into complete solitude."],
+      ["I want to belong, collaborate, and stay close.", "I want to detach, disappear, and cut contact."],
+      ["My instinct is to keep talking and stay engaged.", "My instinct is to walk out and slam the door behind me."],
+      ["I reach toward them emotionally and socially.", "I wall myself off emotionally and socially."]
+    ]
+  }
+}

@@ -131,7 +131,7 @@ We apply a Poisson distribution to govern the probability of an "intrusive thoug
 
 $$ P(\text{spike}_i) = \frac{e^{-\lambda} \lambda^k}{k!} $$
 
-If a spike triggers (a rare event), the event's attention weight $w_i$ is temporarily multiplied by a stochastic noise multiplier $\nu_i$, which overrides the dormant $0.1$ state:
+If a spike triggers (a rare event), the dormant attention weight receives an additive stochastic boost $\nu_i(t)$ sampled from a Gaussian distribution $\mathcal{N}(\mu, \sigma^2)$ (clamped non-negative):
 
 $$ w_{i(t)} = 0.1 + \nu_i(t) \cdot \mathbb{I}_{\text{spike}} $$
 
@@ -164,7 +164,7 @@ Where $R_{\theta}$ is a sparse matrix with tiny random angular values (e.g., rot
 ### The Final Master Equation
 Incorporating the Stochastic Cognitive Noise layer, the final computation for the entity's active state before latent injection becomes:
 
-$$ M_{active\_final}(t) = R_{\theta(t)} \cdot \Bigg[ M_{\text{baseline}}(t) + \sum_{i=1}^{n} \big((V_{raw_i} \odot S) \cdot (w_i + \nu_i(t)) \cdot d_i\big) \Bigg] $$
+$$ M_{active\_final}(t) = R_{\theta(t)} \cdot \Bigg[ M_{\text{baseline}}(t) + \sum_{i=1}^{n} \big((V_{raw_i} \odot S) \cdot (w_i + \nu_i(t) \cdot \mathbb{I}_{\text{spike}_i}) \cdot d_i\big) \Bigg] $$
 
 By keeping the LLM out of this arithmetic and letting the deterministic engine handle the probability distributions, the entity now exhibits lifelike spontaneity. It will occasionally act irrationally, hold grudges unexpectedly, or experience sudden shifts in temperament that the player must navigate, shattering the illusion of predictable, sycophantic AI behavior.
 
@@ -208,3 +208,83 @@ Transformers generate text by passing token embeddings through multiple layers, 
 If this architecture were to be adapted for closed APIs (like OpenAI or Anthropic) where white-box access to the residual stream is unavailable, we can fall back to **Continuous Embeddings (Soft Prompts)**. 
 
 Instead of injecting $M_{active\_final}$ into the residual stream, the backend maps the vector to a set of continuous, pre-trained embedding tensors. These tensors are prepended to the user's input at the embedding level, bypassing the text tokenizer entirely. The transformer processes these abstract mathematical vectors as if they were foundational context, enforcing the state without relying on easily manipulated text strings.
+
+---
+
+## Reference Implementation: `Qwen3.5-9B-heretic` + `llama.cpp` White-Box Steering
+
+[`engine/`](engine/) contains a working neuro-symbolic implementation running locally on `Qwen3.5-9B-heretic.IQ4_XS.gguf` (text-only, no `mmproj`) via `llama.cpp`'s native control-vector support.
+
+Instead of training a separate projection matrix `Project(M_active_final)` from scratch, it extracts **11 unit-normalized basis steering vectors** ($u_k$, one per OCC+PAD axis, layers `10–22` of 32) using `llama-cvector-generator --method mean`, and injects their linear combination directly into the residual stream:
+
+$$ \Delta h = \lambda \sum_{k=1}^{11} M_k \cdot u_k $$
+
+### Pipeline (Decoupling Agency from Prose)
+
+```text
+[Event / Stimulus]
+       │
+       ▼
+[1. Categorical Micro-Eval]  (json_schema enum — zero scalar math from LLM)
+       │  V_raw
+       ▼
+[2. engine/nlavs_engine.py]  (S Hadamard, decay d_i, attention w_i, Poisson spikes, OU drift, R_theta)
+       │  M_active_final -> safe L1-clamped scales
+       ▼
+[3. llama-server --control-vector-scaled (layers 10–22)]
+       │  compact action-sequence JSON (gut_thought, stance, physical_beat, spoken_line, withhold)
+       ▼
+[4. Deterministic Validator] (target/policy checks before handoff)
+       │
+       ▼
+[5. Cloud SOTA Renderer]     (optional strict cinematographer contract — renders prose, zero agency changes)
+```
+
+### Repository Additions
+
+- [`engine/axes.json`](engine/axes.json) — 11 OCC+PAD axes, 12 categorical event tiers, cross-talk rotation pairs, and 12 contrastive 1st-person prompt pairs per axis.
+- [`engine/nlavs_engine.py`](engine/nlavs_engine.py) — Deterministic NLAVS math engine (pure Python stdlib).
+- [`engine/extract_vectors.py`](engine/extract_vectors.py) — Extracts all 11 `.gguf` basis steering vectors via `llama-cvector-generator --method mean`.
+- [`engine/inspect_vectors.py`](engine/inspect_vectors.py) — Computes per-layer norms and cosine-similarity geometry across the 11 vectors.
+- [`engine/run_nlavs.py`](engine/run_nlavs.py) — End-to-end runner executing categorical classification → NLAVS math → white-box steering → `json_schema` action-sequence JSON → safety validator → cloud-renderer handoff prompt.
+- [`engine/vectors/`](engine/vectors/) — Pre-extracted `Qwen3.5-9B-heretic` basis steering vectors (11 × 497.5 KB).
+- [`engine/prompts/`](engine/prompts/) — Generated positive/negative contrastive prompt files.
+- [`tests/test_nlavs_engine.py`](tests/test_nlavs_engine.py) — Unit tests for non-canceling axes, Hadamard susceptibility, decay differentiation, L1 clamping, and the physical-beat validator.
+
+### Quickstart
+
+```bash
+# Run deterministic unit tests (no model required)
+python3 -m unittest tests/test_nlavs_engine.py
+
+# Inspect extracted Qwen3.5-9B-heretic basis vector geometry (requires numpy + gguf)
+python3 engine/inspect_vectors.py
+
+# Re-extract basis vectors from any compatible GGUF model
+python3 engine/extract_vectors.py --model /path/to/Qwen3.5-9B-heretic.IQ4_XS.gguf
+
+# Run controlled white-box steering proof (A/B/C/D on identical neutral prompt)
+python3 engine/run_nlavs.py --model /path/to/Qwen3.5-9B-heretic.IQ4_XS.gguf
+```
+
+### Verified Basis Vector Geometry (`Qwen3.5-9B-heretic`, layers 10–22)
+
+All 11 layer vectors are unit-normalized (`mean_layer_norm = 1.0000`). Cosine similarities align with classic affective structure:
+
+- **Negative cluster:** `distress↔fear` **+0.76**, `distress↔anger` **+0.71**, `fear↔shame` **+0.70**, `fear↔anger` **+0.69**, `shame↔anger` **+0.56**
+- **Positive cluster:** `joy↔gratitude` **+0.50**, `joy↔hope` **+0.49**, `joy↔pride` **+0.43**, `hope↔social_drive` **+0.43**
+- **Arousal spans both poles:** `arousal↔anger` **+0.53**, `arousal↔fear` **+0.46**, `arousal↔joy` **+0.41**, `arousal↔distress` **+0.40**
+- **Power / self-worth axis:** `pride↔dominance` **+0.54**, `shame↔dominance` **−0.37**, `shame↔pride` **−0.33**, while `anger↔dominance` is **−0.01** (nearly orthogonal)
+
+### White-Box Steering Behavior (Identical Neutral Prompt)
+
+Running the exact same neutral prompt (with zero emotional wording in the text) while varying only the NLAVS residual-stream control vector at layers `10–22` cleanly shifts both `stance`, `physical_beat`, `spoken_line`, and how the model interprets ambient sensory cues:
+
+| Condition | Typical Shift |
+|---|---|
+| **Unsteered (`λ=0`)** | Calm, routine task-focused response; neutral background cues |
+| **High Anger / Arousal (`λ ≈ 0.5–0.75`)** | Sharp confrontational stance, forceful object-directed gestures, hostile interpretation of neutral lines |
+| **High Distress / Fear / Low Dominance** | Shaken, withdrawn stance, hesitant speech, desire to escape the room |
+| **High Joy / Gratitude / Hope / Social Drive** | Warm, open stance, collaborative speech, cozy framing of the exact same ambient setting |
+
+*Key empirical lesson:* The steering vector genuinely drives internal mood without prompt engineering—so pairing it with the canonical **Fact Ledger** is essential (without the triggering event in context, an injected anger vector will still react angrily and confabulate a reason to explain itself). Likewise, on abliterated/Heretic models, keeping a **deterministic validator** between the action sequence and the renderer prevents high-anger states from crossing into disallowed target actions without putting RLHF apology reflexes back into the character's voice.
